@@ -18,6 +18,20 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}.w{max-width:1340px
 .arch{border-radius:999px 999px 0 0;overflow:hidden;background:var(--rose)}.arch img,.zm img{width:100%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.zm:hover img,article:hover .zm img{transform:scale(1.05)}
 @supports(animation-timeline:view()){.rv{animation:up both;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes up{from{opacity:0;transform:translateY(50px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.lg{margin:auto;width:min(780px,calc(100% - 24px));max-height:min(88vh,900px);border:0;border-radius:22px;padding:0;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.lg::backdrop{background:rgba(51,9,26,.45)}
+.lg[open]{display:flex;flex-direction:column}
+.lg .drh{padding:18px 24px}.lg .drh h2{font-size:28px}
+.lgt{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px 0}
+.lgt button{font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.lgt button[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.lgb{overflow-y:auto;padding:6px 24px 28px;line-height:1.75;font-size:16px}
+.lgb h3{font-size:21px;margin:24px 0 6px}.lgb p,.lgb li{color:var(--ink)}.lgb ul{padding-inline-start:20px;margin:6px 0}
+.lgb .ver{color:var(--mut);font-size:14px}
+.lgd{margin:16px 0 0;padding:10px 14px;border-radius:12px;background:#fff6d6;border:1px solid #ecd58a;font-size:14px;color:#5b4700}
+.lgb section{padding:0;margin:0;min-height:0;background:none}.lgb section>h3:first-child,.lgb section>p:first-child{margin-top:18px}
+mark.ph{background:#fff1b8;color:#5b4700;padding:0 4px;border-radius:4px}
+.lgc{font-size:13px;color:var(--mut);margin:0 0 10px;text-align:center}.lgc .ln{font-size:13px}
 </style></head><body>
 
 <style>
@@ -146,7 +160,7 @@ summary{list-style:none;cursor:pointer;display:flex;justify-content:space-betwee
 <section id="contact" class="dk"><div class="w"><div class="cg"><div><span class="ey">יצירת קשר</span><h2>נשמח לראות אותך</h2><div class="row" style="margin-top:40px"><a class="b" id="gs" target="_blank" rel="noopener" href="https://wa.me/">הודעה בוואטסאפ</a><a class="b o" href="#booking">קביעת תור</a></div></div>
 <div class="co"><div class="n"><h3>טלפון ווואטסאפ</h3><a href="tel:0542450531" dir="ltr">054-245-0531</a></div><div><h3>שעות פעילות</h3><p>ראשון עד חמישי, 9:00 עד 19:00<br>שישי, 9:00 עד 13:00</p></div><div><h3>מיקום</h3><p>אזור המרכז<br>הכתובת נשלחת עם אישור התור</p></div></div></div>
 <p class="note" style="margin-top:36px">מספר הטלפון ושעות הפעילות הם לדוגמה.</p>
-<div class="ft"><span dir="ltr">Karin Cosmetics</span><nav aria-label="קישורים בתחתית"><a href="#treatments">טיפולים</a><a href="#products">מוצרים</a><a href="#reviews">חוות דעת</a><a href="#faq">שאלות נפוצות</a><a href="#home">חזרה למעלה</a></nav></div></div></section>
+<div class="ft"><span dir="ltr">Karin Cosmetics</span><nav aria-label="קישורים בתחתית"><a href="#treatments">טיפולים</a><a href="#products">מוצרים</a><a href="#reviews">חוות דעת</a><a href="#faq">שאלות נפוצות</a><a href="#home">חזרה למעלה</a><a href="#" data-legal="terms">תקנון וביטולים</a><a href="#" data-legal="priv">פרטיות</a><a href="#" data-legal="acc">הצהרת נגישות</a></nav></div></div></section>
 </main>
 
 <style>
@@ -172,10 +186,72 @@ summary{list-style:none;cursor:pointer;display:flex;justify-content:space-betwee
 <a class="fab" id="fw" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>הודעה לקארין</a>
 <div class="bar"><a class="b" href="#booking">קביעת תור</a><button class="b o" type="button" data-cart id="mc">הסל</button></div>
 <div class="toast" id="toast" role="status" hidden><span id="tt"></span><button class="ln" type="button" data-cart>לצפייה בסל</button></div>
+<dialog class="lg" id="lg" aria-labelledby="lgh"><div class="drh"><h2 id="lgh">מידע ותנאים</h2><button class="x" type="button" id="lgx" aria-label="סגירה">×</button></div>
+<div class="lgt" role="tablist"><button role="tab" id="lt-biz" aria-controls="lg-biz" aria-selected="true" data-lt="biz">פרטי העסק</button><button role="tab" id="lt-terms" aria-controls="lg-terms" aria-selected="false" data-lt="terms">תקנון וביטולים</button><button role="tab" id="lt-priv" aria-controls="lg-priv" aria-selected="false" data-lt="priv">מדיניות פרטיות</button><button role="tab" id="lt-acc" aria-controls="lg-acc" aria-selected="false" data-lt="acc">הצהרת נגישות</button></div>
+<div class="lgb" id="lgb"><p class="lgd" id="lgdraft">טיוטה: יש למלא את השדות המסומנים בצהוב ולהעביר לבדיקה של עורך דין לפני שהאתר עולה לאוויר.</p>
+<section id="lg-biz" role="tabpanel" aria-labelledby="lt-biz">
+<h3>פרטי העסק</h3><ul>
+<li>שם העסק: קארין קוסמטיקה (Karin Cosmetics)</li>
+<li>בעלת העסק: <mark class="ph">[שם מלא]</mark></li>
+<li>מספר עוסק / ת״ז: <mark class="ph">[מספר עוסק]</mark> <mark class="ph">[עוסק פטור / עוסק מורשה]</mark></li>
+<li>כתובת העסק: <mark class="ph">[רחוב, מספר, עיר]</mark></li>
+<li>טלפון ווואטסאפ: <span class="lgtel" dir="ltr"></span></li>
+<li>אימייל: <mark class="ph">[כתובת אימייל]</mark></li></ul>
+<p>אפשר לפנות אלינו בכל שאלה, בקשה לביטול או פנייה בנושא פרטיות ונגישות, בטלפון, בוואטסאפ או במייל.</p></section><section id="lg-terms" role="tabpanel" aria-labelledby="lt-terms" hidden>
+<h3>כללי</h3><p>תקנון זה חל על הזמנת מוצרים ועל קביעת תורים באתר. ביצוע הזמנה באתר מהווה הסכמה לתקנון. התקנון מנוסח בלשון נקבה מטעמי נוחות ומתייחס לכל המגדרים.</p>
+<h3>מחירים ותשלום</h3><ul>
+<li>המחירים באתר בשקלים חדשים, <mark class="ph">[כוללים מע״מ / העסק עוסק פטור ואינו גובה מע״מ]</mark>.</li>
+<li>תשלום באתר מתבצע דרך חברת הסליקה <mark class="ph">[שם חברת הסליקה]</mark>, בטופס מאובטח שלה. פרטי כרטיס האשראי מוזנים אצל חברת הסליקה ואינם נשמרים באתר או אצלנו.</li>
+<li>אפשר גם לבחור תשלום מול קארין, באיסוף עצמי בלבד.</li>
+<li>קבלה או חשבונית תישלח לאימייל שמסרת בהזמנה.</li></ul>
+<h3>משלוח ואיסוף</h3><ul>
+<li>משלוח עד הבית בעלות של 30 ₪, תוך <mark class="ph">[מספר]</mark> ימי עסקים מאישור ההזמנה, לאזורי <mark class="ph">[אזורי משלוח]</mark>.</li>
+<li>איסוף עצמי ללא עלות מ<mark class="ph">[כתובת האיסוף]</mark>, בתיאום מראש בוואטסאפ.</li></ul>
+<h3>ביטול עסקה והחזרת מוצרים</h3><ul>
+<li>אפשר לבטל רכישה תוך 14 ימים מיום קבלת המוצר או מיום קבלת מסמך פרטי העסקה, המאוחר מביניהם.</li>
+<li>הודעת ביטול נמסרת בכתב, בוואטסאפ או באימייל, עם שם המזמינה ומספר הטלפון.</li>
+<li>בביטול שלא בגלל פגם, ינוכו דמי ביטול של 5% ממחיר העסקה או 100 ₪, הנמוך מביניהם. בביטול בגלל פגם או אי-התאמה לא ייגבו דמי ביטול.</li>
+<li>הכסף יוחזר תוך 14 ימים מקבלת הודעת הביטול, באותו אמצעי תשלום. דמי המשלוח <mark class="ph">[יוחזרו / לא יוחזרו – לבדוק]</mark>.</li>
+<li>המוצר יוחזר באריזתו המקורית. <mark class="ph">[לבדוק עם עו״ד: תנאים למוצר שנפתח או שהיה בשימוש]</mark></li></ul>
+<h3>קביעת תור לטיפול</h3><ul>
+<li>בקשת תור נשלחת בוואטסאפ, והתור נקבע רק אחרי אישור של קארין.</li>
+<li>שינוי או ביטול תור – עד 48 שעות לפני מועד הטיפול, בהודעה לקארין.</li>
+<li>לפני הטיפול יש לספר על רגישויות, אלרגיות, הריון, טיפול תרופתי או טיפולים קודמים באזור.</li>
+<li>משכי הטיפולים והמחירים באתר הם לדוגמה ועשויים להשתנות. המחיר הסופי ייקבע בתיאום מראש.</li></ul>
+<h3>פרטי המוצרים</h3><p>יצרן המוצרים: <mark class="ph">[שם היצרן]</mark>, ארץ ייצור: <mark class="ph">[ארץ]</mark>. התמונות להמחשה בלבד.</p></section><section id="lg-priv" role="tabpanel" aria-labelledby="lt-priv" hidden>
+<h3>אילו פרטים נאספים</h3><ul>
+<li>בהזמנת מוצרים: שם, טלפון, אימייל, ובמשלוח גם כתובת, וכן הערות שכתבת.</li>
+<li>בקביעת תור: סוג הטיפול, התאריך והשעה שבחרת, והפרטים שתשלחי בוואטסאפ.</li></ul>
+<h3>למה הפרטים נאספים</h3><p>כדי לטפל בהזמנה, לתאם משלוח או איסוף, לקבוע תור, לשלוח קבלה וליצור איתך קשר בנוגע להזמנה או לתור. לא נשלח אלייך דיוור שיווקי בלי הסכמה מפורשת.</p>
+<h3>איפה הפרטים נשמרים ולמי הם מועברים</h3><ul>
+<li>האתר עצמו לא שומר את הפרטים בשרת. ההזמנה והתור נשלחים לקארין בוואטסאפ (Meta), והתשלום מתבצע אצל חברת הסליקה <mark class="ph">[שם חברת הסליקה]</mark>.</li>
+<li>כדי להציג רק שעות פנויות, האתר קורא מיומן העבודה של קארין את זמני התפוס בלבד, בלי שמות או פרטים של לקוחות.</li>
+<li>במכשיר שלך נשמר סיכום ההזמנה האחרונה (בזיכרון הדפדפן) כדי להציג אותו במסך האישור.</li>
+<li>האתר מתארח ב-GitHub Pages ומשתמש בגופנים של Google Fonts. שירותים אלה עשויים לרשום מידע טכני כמו כתובת IP. באתר אין פרסומות ואין כלי מעקב.</li>
+<li>לא נמכור ולא נעביר את הפרטים לאחרים, פרט לגורמים שצריך לטיפול בהזמנה (כמו חברת שליחויות) או כשהחוק מחייב.</li></ul>
+<h3>הזכויות שלך</h3><p>אפשר לבקש לעיין בפרטים שנשמרו עלייך, לתקן אותם או למחוק אותם, בפנייה לפרטי הקשר בלשונית "פרטי העסק".</p>
+<p class="ver">עודכן לאחרונה: <mark class="ph">[תאריך]</mark></p></section><section id="lg-acc" role="tabpanel" aria-labelledby="lt-acc" hidden>
+<p>חשוב לנו שכל אחת ואחד יוכלו להשתמש באתר בנוחות. <mark class="ph">[אם העסק פטור מהנגשה – לציין זאת כאן, ולהשאיר את דרכי הפנייה]</mark></p>
+<h3>מה נעשה באתר</h3><ul>
+<li>מבנה כותרות מסודר, תפריט ניווט ושפת עמוד מוגדרת (עברית, מימין לשמאל).</li>
+<li>אפשר לנווט באתר ולמלא את הטפסים בעזרת המקלדת.</li>
+<li>לכל שדה בטופס יש תווית, והודעות שגיאה מוקראות לקוראי מסך.</li>
+<li>לתמונות יש טקסט חלופי, ולכפתורים עם סמל בלבד יש תיאור לקוראי מסך.</li>
+<li>האתר מותאם לטלפון, לטאבלט ולמחשב, וניתן להגדלה בדפדפן.</li>
+<li>מי שהגדירה במכשיר "הפחתת תנועה" תראה פחות אנימציות.</li></ul>
+<h3>מה ידוע לנו שעדיין לא מונגש</h3><ul>
+<li>טופס התשלום שייך לחברת הסליקה, ואין לנו שליטה על הנגישות שלו.</li>
+<li>האתר טרם עבר בדיקת נגישות מקצועית מלאה לפי תקן ישראלי 5568. <mark class="ph">[לעדכן אחרי בדיקה]</mark></li></ul>
+<p>מי שמתקשה להזמין או לקבוע תור דרך האתר מוזמנת לפנות אלינו בטלפון או בוואטסאפ, ונשלים את ההזמנה יחד.</p>
+<h3>פנייה בנושא נגישות</h3><ul>
+<li>רכזת הנגישות: <mark class="ph">[שם]</mark></li>
+<li>טלפון ווואטסאפ: <span class="lgtel" dir="ltr"></span></li>
+<li>אימייל: <mark class="ph">[כתובת אימייל]</mark></li></ul>
+<p class="ver">תאריך עדכון הצהרת הנגישות: <mark class="ph">[תאריך]</mark></p></section></div></dialog>
 <dialog class="dr" id="dr" aria-labelledby="drt"><div class="drh"><h2 id="drt">סל ההזמנה</h2><button class="x" type="button" id="dx" aria-label="סגירת הסל">×</button></div><ol class="stp" id="stp" hidden><li>סל</li><li>פרטים</li><li>תשלום</li></ol>
 <div class="vw" id="v1"><div class="drb"><p class="emp" id="ce">הסל ריק כרגע.<br><button class="ln" type="button" id="cgo">למוצרים</button></p><ul id="cl"></ul></div>
 <div class="drf" id="cf" hidden><div class="pm"><p class="pl" id="pol">אופן התשלום</p><div class="seg" id="pok" role="group" aria-labelledby="pol"></div></div><p class="tot"><span>סה״כ</span><span id="cs"></span></p><a class="b" id="os" target="_blank" rel="noopener" href="https://wa.me/">שליחת ההזמנה בוואטסאפ</a><button class="b o" id="oc" type="button">העתקת ההזמנה</button><p class="note" id="dn"></p></div></div>
-<form class="vw" id="v2" novalidate hidden><div class="drb"><fieldset><legend>פרטי המזמינה</legend><label for="onm">שם מלא</label><input id="onm" data-o="nm" autocomplete="name"><label for="oph">טלפון</label><input id="oph" data-o="ph" type="tel" dir="ltr" autocomplete="tel" style="text-align:right"><label for="oem">אימייל לקבלה</label><input id="oem" data-o="em" type="email" dir="ltr" autocomplete="email" style="text-align:right"></fieldset><fieldset><legend>איסוף או משלוח</legend><div class="seg" id="odl"></div><div id="oad"><label for="oct">עיר</label><input id="oct" data-o="ct" autocomplete="address-level2"><label for="ost">רחוב, מספר ודירה</label><input id="ost" data-o="st" autocomplete="street-address"></div><p class="note" id="odn"></p></fieldset><label for="ont">הערות להזמנה (לא חובה)</label><textarea id="ont" data-o="nt" rows="2"></textarea></div><div class="drf"><p class="err" id="oe" role="alert"></p><button class="b" type="submit">המשך לתשלום</button><button class="b o" type="button" data-go="1">חזרה לסל</button></div></form>
+<form class="vw" id="v2" novalidate hidden><div class="drb"><fieldset><legend>פרטי המזמינה</legend><label for="onm">שם מלא</label><input id="onm" data-o="nm" autocomplete="name"><label for="oph">טלפון</label><input id="oph" data-o="ph" type="tel" dir="ltr" autocomplete="tel" style="text-align:right"><label for="oem">אימייל לקבלה</label><input id="oem" data-o="em" type="email" dir="ltr" autocomplete="email" style="text-align:right"></fieldset><fieldset><legend>איסוף או משלוח</legend><div class="seg" id="odl"></div><div id="oad"><label for="oct">עיר</label><input id="oct" data-o="ct" autocomplete="address-level2"><label for="ost">רחוב, מספר ודירה</label><input id="ost" data-o="st" autocomplete="street-address"></div><p class="note" id="odn"></p></fieldset><label for="ont">הערות להזמנה (לא חובה)</label><textarea id="ont" data-o="nt" rows="2"></textarea></div><div class="drf"><p class="err" id="oe" role="alert"></p><p class="lgc">בהמשך לתשלום את מאשרת את <button class="ln" type="button" data-legal="terms">התקנון ומדיניות הביטולים</button> ואת <button class="ln" type="button" data-legal="priv">מדיניות הפרטיות</button>.</p><button class="b" type="submit">המשך לתשלום</button><button class="b o" type="button" data-go="1">חזרה לסל</button></div></form>
 <div class="vw" id="v3" hidden><div class="drb"><ul class="sl" id="osl"></ul><p class="tot"><span>לתשלום</span><span id="ost2"></span></p><div class="sec" id="ppon"><iframe id="pfr" title="טופס תשלום מאובטח"></iframe><a class="ln" id="pnw" target="_blank" rel="noopener" href="#">הטופס לא נטען? פתיחה בחלון חדש</a></div><div class="sec mock" id="ppoff"><p class="mh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>תשלום מאובטח בכרטיס אשראי</p><div class="sk"><span>מספר כרטיס</span><i></i><div class="two2"><div><span>תוקף</span><i></i></div><div><span>CVV</span><i></i></div></div><span>תעודת זהות</span><i></i></div><p class="sn">כאן ייפתח טופס האשראי המאובטח של חברת הסליקה, בתוך האתר. התשלום יופעל אחרי חיבור חברת הסליקה.</p><button class="b" type="button" disabled id="pdis">תשלום</button></div><p class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>פרטי האשראי מוזנים בטופס של חברת הסליקה ולא נשמרים באתר. אישור ההזמנה והקבלה נשלחים אחרי התשלום.</p></div><div class="drf"><button class="b o" type="button" data-go="2">חזרה לפרטים</button></div></div>
 <div class="vw" id="v4" hidden><div class="drb ty"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>תודה, ההזמנה התקבלה</h3><p id="tyt"></p><ul class="sl" id="tyl"></ul></div><div class="drf"><button class="b" type="button" id="tyc">חזרה לאתר</button></div></div></dialog>
 
@@ -274,4 +350,9 @@ addEventListener('hashchange',()=>{if(location.hash==='#thanks')thanks()});
 loadBusy();setInterval(loadBusy,6e4);addEventListener('focus',loadBusy);
 const hot=window.claude?.hot;draw();hot?.snapshot?.(()=>S);if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
-</script></body></html>
+</script><script>(()=>{const lg=document.getElementById('lg');const ph=(document.querySelector('a[href^="tel:"]')||{}).textContent||'';document.querySelectorAll('.lgtel').forEach(e=>e.textContent=ph);
+const tab=k=>{lg.querySelectorAll('[data-lt]').forEach(b=>{const on=b.dataset.lt===k;b.setAttribute('aria-selected',on);document.getElementById('lg-'+b.dataset.lt).hidden=!on});document.getElementById('lgb').scrollTop=0};
+lg.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>tab(b.dataset.lt));
+document.addEventListener('click',e=>{const t=e.target.closest('[data-legal]');if(!t)return;e.preventDefault();tab(t.dataset.legal);try{lg.showModal()}catch{lg.setAttribute('open','')}});
+document.getElementById('lgx').onclick=()=>lg.close();lg.addEventListener('click',e=>{if(e.target===lg)lg.close()});})();</script>
+</body></html>
