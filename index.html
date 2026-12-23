@@ -144,7 +144,7 @@ summary{list-style:none;cursor:pointer;display:flex;justify-content:space-betwee
 @media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="contact" class="dk"><div class="w"><div class="cg"><div><span class="ey">יצירת קשר</span><h2>נשמח לראות אותך</h2><div class="row" style="margin-top:40px"><a class="b" id="gs" target="_blank" rel="noopener" href="https://wa.me/">הודעה בוואטסאפ</a><a class="b o" href="#booking">קביעת תור</a></div></div>
-<div class="co"><div class="n"><h3>טלפון ווואטסאפ</h3><a href="tel:0500000000" dir="ltr">050-000-0000</a></div><div><h3>שעות פעילות</h3><p>ראשון עד חמישי, 9:00 עד 19:00<br>שישי, 9:00 עד 13:00</p></div><div><h3>מיקום</h3><p>אזור המרכז<br>הכתובת נשלחת עם אישור התור</p></div></div></div>
+<div class="co"><div class="n"><h3>טלפון ווואטסאפ</h3><a href="tel:0542450531" dir="ltr">054-245-0531</a></div><div><h3>שעות פעילות</h3><p>ראשון עד חמישי, 9:00 עד 19:00<br>שישי, 9:00 עד 13:00</p></div><div><h3>מיקום</h3><p>אזור המרכז<br>הכתובת נשלחת עם אישור התור</p></div></div></div>
 <p class="note" style="margin-top:36px">מספר הטלפון ושעות הפעילות הם לדוגמה.</p>
 <div class="ft"><span dir="ltr">Karin Cosmetics</span><nav aria-label="קישורים בתחתית"><a href="#treatments">טיפולים</a><a href="#products">מוצרים</a><a href="#reviews">חוות דעת</a><a href="#faq">שאלות נפוצות</a><a href="#home">חזרה למעלה</a></nav></div></div></section>
 </main>
@@ -185,13 +185,13 @@ const IMG={0:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQ
 for(const e of document.querySelectorAll("img[data-p]"))e.src=IMG[e.dataset.p];
 {
 // === פרטים לעדכון ===
-const WHATSAPP='';
+const WHATSAPP='972542450531';
 // קישורים לדף תשלום של חברת הסליקה. כל עוד הם ריקים, הלקוחה רואה שהתשלום באתר יהיה זמין בקרוב ויכולה לשלוח בוואטסאפ
 const PAY={shop:''};
 // דמי משלוח (לדוגמה). אם חברת הסליקה מקבלת פרמטרים בקישור, אפשר להתאים את השמות בפונקציה payUrl
 const SHIP=30;
 // כתובת הסקריפט של יומן גוגל (ראו הוראות). כשהיא ריקה, כל השעות מוצגות כפנויות
-const CAL_URL=''; // מספר בפורמט בינלאומי בלי + ובלי 0 מוביל, למשל 9725XXXXXXXX. כשריק, וואטסאפ מבקש לבחור נמען
+const CAL_URL='https://script.google.com/macros/s/AKfycbwo31NjxNnuycOh1ZnBZWlOrOlxyegyF-r6GeGDnhRnOeNy9Q6ef1NM2DJ-YAEVfqKfHw/exec'; // מספר בפורמט בינלאומי בלי + ובלי 0 מוביל, למשל 9725XXXXXXXX. כשריק, וואטסאפ מבקש לבחור נמען
 const T=[{n:'טיפול בסיס',i:IMG[7],p:250,m:60,d:'ניקוי עמוק ורענון לעור הפנים. מתאים כביקור ראשון, וגם כתחזוקה קבועה.',l:['שיחת היכרות ובדיקת העור','ניקוי, ניקוי נקבוביות ופילינג עדין','מסכה ועיסוי פנים','לחות והגנה']},
 {n:'טיפול באקנה',i:IMG[11],p:350,m:60,d:'טיפול לעור עם נטייה לאקנה ולפצעונים: ניקוי עמוק, הרגעה ואיזון של העור.',l:['בדיקת העור והתאמת הטיפול','ניקוי עמוק והוצאת שומנים','מסכה מרגיעה ומאזנת','שגרה מותאמת לבית']},
 {n:'פילינג',i:IMG[8],p:320,m:45,d:'חידוש שכבת העור העליונה למראה חלק, אחיד וזוהר יותר.',l:['התאמת סוג הפילינג לעור','ניקוי והכנה','פילינג והרגעה','הנחיות לימים שאחרי']},
