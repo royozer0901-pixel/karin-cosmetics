@@ -341,7 +341,7 @@ for(const i of['nm','ph','nt'])$(i).addEventListener('input',e=>{S[i]=e.target.v
 $('bf').addEventListener('submit',e=>e.preventDefault());
 $('bs').addEventListener('click',e=>{const m=missing();if(m){e.preventDefault();$('be').textContent=m}});
 $('bc').addEventListener('click',e=>{const m=missing();if(m)$('be').textContent=m;else copy(e.currentTarget,bookMsg())});
-if(CAL_URL){$('bk').hidden=false;$('bs').className='b o';$('bs').textContent='או שליחה בוואטסאפ';$('bnote').textContent='הבקשה נכנסת ישר ליומן של קארין, והשעה נשמרת עבורך. התור נקבע סופית אחרי שקארין מאשרת לך בהודעה.'}
+if(CAL_URL){$('bk').hidden=false;$('bs').className='b o';$('bs').textContent='שליחה בוואטסאפ';$('bnote').textContent='הבקשה נכנסת ישר ליומן של קארין, והשעה נשמרת עבורך. התור נקבע סופית אחרי שקארין מאשרת לך בהודעה.'}
 const BKE={taken:'השעה הזו נתפסה ממש עכשיו. נא לבחור שעה אחרת.',hours:'השעה הזו כבר לא זמינה. נא לבחור שעה אחרת.',limit:'כבר יש שתי בקשות פתוחות מהמספר הזה. קארין תחזור אלייך בקרוב, ואפשר גם לכתוב לה בוואטסאפ.',busy:'יש הרבה בקשות כרגע. נא לנסות שוב בעוד כמה דקות, או לשלוח בוואטסאפ.',phone:'נא למלא מספר נייד תקין, למשל 050-1234567',name:'נא למלא שם מלא'};
 $('bk').addEventListener('click',async()=>{const b=$('bk');if(b.getAttribute('aria-busy')==='true')return;$('bok').hidden=true;
  let m=missing();const ph=S.ph.replace(/\D/g,'').replace(/^972/,'0');if(!m&&!/^05\d{8}$/.test(ph))m=BKE.phone;if(m){$('be').textContent=m;return}
