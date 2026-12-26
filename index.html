@@ -34,7 +34,7 @@ mark.ph{background:#fff1b8;color:#5b4700;padding:0 4px;border-radius:4px}
 .lgc{font-size:13px;color:var(--mut);margin:0 0 10px;text-align:center}.lgc .ln{font-size:13px}
 .skip{position:fixed;top:10px;right:10px;z-index:200;padding:10px 18px;border-radius:999px;background:var(--card);color:var(--wine);font-weight:500;transform:translateY(-150%);transition:transform .2s}.skip:focus{transform:none}main:focus{outline:0}
 .bok{margin:4px 0 14px;padding:16px 18px;border-radius:16px;background:#e9f3ea;color:#21452a;line-height:1.6}.bok b{display:block;font-size:18px;margin-bottom:2px}
-#bk[aria-busy=true]{opacity:.7;cursor:progress}
+#bk[aria-busy=true]{opacity:.7;cursor:progress}.bok .b{display:flex;justify-content:center;margin-top:10px;color:#21452a;border-color:#21452a;background:transparent}.bok .b:hover{background:#21452a;color:#fff}
 </style></head><body>
 
 <style>
@@ -112,7 +112,7 @@ label{display:block;font-weight:500;font-size:16px}input,textarea{width:100%;min
 .pan .b{background:var(--wine);border-color:var(--wine);color:#fff}.pan .b:hover{background:var(--deep)}.pan .b.o{background:none;color:var(--ink);border-color:var(--ink)}.pan .b.o:hover{background:var(--ink);color:#fff}.pan :focus-visible{outline-color:var(--wine)}
 @media(min-width:861px){.sum{position:sticky;top:104px}}@media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="booking" class="dk"><div class="w"><span class="ey">קביעת תור</span><h2>שומרים לך מקום</h2><p class="lead" style="color:#e9cdc6">בוחרים טיפול, יום ושעה, ושולחים לקארין הודעה מוכנה בוואטסאפ.</p>
+<section id="booking" class="dk"><div class="w"><span class="ey">קביעת תור</span><h2>שומרים לך מקום</h2><p class="lead" id="blead" style="color:#e9cdc6">בוחרים טיפול, יום ושעה, ושולחים לקארין הודעה מוכנה בוואטסאפ.</p>
 <div class="bk"><form class="pan" id="bf" novalidate><div style="display:none"><label>אתר<input type="text" id="hpw" name="website" tabindex="-1" autocomplete="off"></label></div><fieldset><legend><i>1</i>סוג טיפול</legend><div class="ch t3" id="ct"></div></fieldset><fieldset><legend><i>2</i>תאריך</legend><div class="ch" id="cd"></div></fieldset><fieldset><legend><i>3</i>שעה מועדפת</legend><div class="ch" id="chh"></div></fieldset>
 <fieldset style="margin:0"><legend><i>4</i>הפרטים שלך</legend><div class="two"><div><label for="nm">שם מלא</label><input id="nm" autocomplete="name"></div><div><label for="ph">טלפון</label><input id="ph" type="tel" dir="ltr" autocomplete="tel" style="text-align:right"></div></div><label for="nt">הערות (לא חובה)</label><textarea id="nt" rows="2"></textarea><p class="note" style="margin-top:12px">בהיריון, עם רגישות בעור או בזמן נטילת תרופות, חשוב לדבר עם קארין לפני הטיפול.</p></fieldset></form>
 <div class="pan sum"><h3>התור שבחרת</h3><dl id="sm"></dl><p class="err" id="be" role="alert"></p><div class="bok" id="bok" role="status" hidden></div><button class="b" id="bk" type="button" hidden>שליחת בקשה לתור</button><a class="b" id="bs" target="_blank" rel="noopener" href="https://wa.me/">שליחה בוואטסאפ</a><button class="b o" id="bc" type="button">העתקת ההודעה</button><p class="note" id="bnote">התור נקבע סופית רק אחרי שקארין מאשרת אותו. אם נדרשת מקדמה, קארין שולחת קישור לתשלום יחד עם האישור.</p></div></div></div></section>
@@ -217,7 +217,7 @@ summary{list-style:none;cursor:pointer;display:flex;justify-content:space-betwee
 <li>הכסף יוחזר תוך 14 ימים מקבלת הודעת הביטול, באותו אמצעי תשלום. דמי המשלוח <span data-biz="shipRefund" data-ph="יוחזרו / לא יוחזרו"></span>.</li>
 <li>המוצר יוחזר באריזתו המקורית. <span data-biz="opened" data-ph="לבדוק עם עו״ד: תנאים למוצר שנפתח או שהיה בשימוש"></span></li></ul>
 <h3>קביעת תור לטיפול</h3><ul>
-<li>בקשת תור נשלחת דרך האתר או בוואטסאפ. השעה נשמרת עבורך, והתור נקבע רק אחרי שקארין מאשרת לך בהודעה.</li>
+<li id="lgbook">בקשת תור נשלחת דרך האתר או בוואטסאפ. השעה נשמרת עבורך, והתור נקבע רק אחרי שקארין מאשרת לך בהודעה.</li>
 <li>שינוי או ביטול תור – עד 48 שעות לפני מועד הטיפול, בהודעה לקארין.</li>
 <li>לפני הטיפול יש לספר על רגישויות, אלרגיות, הריון, טיפול תרופתי או טיפולים קודמים באזור.</li>
 <li>משכי הטיפולים והמחירים באתר הם לדוגמה ועשויים להשתנות. המחיר הסופי ייקבע בתיאום מראש.</li></ul>
@@ -302,12 +302,16 @@ const R=[];
 const $=i=>document.getElementById(i),il=n=>n.toLocaleString('he-IL')+'\u00a0₪',esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let S={t:null,d:null,h:null,f:'הכול',po:'karin',o:{nm:'',ph:'',em:'',ct:'',st:'',nt:'',dl:'pickup'},cart:{},nm:'',ph:'',nt:''};
 const days=[];for(let i=1;days.length<12;i++){const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()+i);if(x.getDay()!==6)days.push({id:x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate(),w:x.getDay(),l:['ראשון','שני','שלישי','רביעי','חמישי','שישי'][x.getDay()],s:x.getDate()+'.'+(x.getMonth()+1)})}
-let BUSY=[],calOk=false,HRS=null;
+let BUSY=[],calOk=false,HRS=null,AUTO=false;
+const setMode=a=>{AUTO=!!a;$('bk').textContent=AUTO?'קביעת התור':'שליחת בקשה לתור';
+ $('bnote').textContent=AUTO?'התור נקבע מיד ונכנס ליומן של קארין. אם צריך לשנות או לבטל, כותבים לקארין בוואטסאפ, עד 48 שעות מראש.':'הבקשה נכנסת ישר ליומן של קארין, והשעה נשמרת עבורך. התור נקבע סופית אחרי שקארין מאשרת לך בהודעה.';
+ $('blead').textContent=AUTO?'בוחרים טיפול, יום ושעה, וקובעים תור ישר מהאתר.':'בוחרים טיפול, יום ושעה, ושולחים בקשה ישר מהאתר או בוואטסאפ.';
+ $('lgbook').textContent=AUTO?'תור שנקבע באתר נכנס מיד ליומן של קארין. אפשר גם לבקש תור בוואטסאפ, ואז התור נקבע אחרי שקארין מאשרת לך בהודעה.':'בקשת תור נשלחת דרך האתר או בוואטסאפ. השעה נשמרת עבורך, והתור נקבע רק אחרי שקארין מאשרת לך בהודעה.'};
 const ilP=t=>{const o={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric'}).formatToParts(new Date(t)))o[x.type]=+x.value;return o},ilT=(y,mo,da,h)=>{const w=Date.UTC(y,mo-1,da,h);let t=w;for(let i=0;i<3;i++){const p=ilP(t);t+=w-Date.UTC(p.year,p.month-1,p.day,p.hour)}return t};
 const slotsOf=d=>{const hr=HRS?HRS[d.w]:[9,d.w===5?12:18];if(!hr)return [];const e=hr[1],a=[],[y,mo,da]=d.id.split('-').map(Number),len=(S.t===null?60:T[S.t].m)*6e4;
  for(let h=hr[0];h<=e;h++){const st=ilT(y,mo,da,h);if(st<Date.now()+36e5)continue;if(!BUSY.some(([b,f])=>st<f&&st+len>b))a.push(h+':00')}return a};
 const hours=()=>{const d=days.find(x=>x.id===S.d);return d?slotsOf(d):[]};
-const loadBusy=async()=>{if(!CAL_URL)return;try{const r=await fetch(CAL_URL+(CAL_URL.includes('?')?'&':'?')+'days=21',{cache:'no-store'});const j=await r.json();if(Array.isArray(j.busy)){BUSY=j.busy.map(b=>[+b[0],+b[1]]);if(j.hours&&typeof j.hours==='object')HRS=j.hours;calOk=true;draw()}}catch{}};
+const loadBusy=async()=>{if(!CAL_URL)return;try{const r=await fetch(CAL_URL+(CAL_URL.includes('?')?'&':'?')+'days=21',{cache:'no-store'});const j=await r.json();if(Array.isArray(j.busy)){BUSY=j.busy.map(b=>[+b[0],+b[1]]);if(j.hours&&typeof j.hours==='object')HRS=j.hours;if('auto' in j)setMode(j.auto);calOk=true;draw()}}catch{}};
 const wa=t=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t);
 const chip=(k,v,l,on,s)=>`<button type="button" class="c" data-k="${k}" data-v="${v}" aria-pressed="${on}">${l}${s?`<small>${s}</small>`:''}</button>`;
 $('mq').innerHTML=[0,1].map(()=>['טיפולי פנים','טיפול באקנה','פילינג','טיפול בצלקות','מוצרים לבית','אזור המרכז'].map(x=>`<span>${x}</span>`).join('')).join('');
@@ -342,14 +346,24 @@ for(const i of['nm','ph','nt'])$(i).addEventListener('input',e=>{S[i]=e.target.v
 $('bf').addEventListener('submit',e=>e.preventDefault());
 $('bs').addEventListener('click',e=>{const m=missing();if(m){e.preventDefault();$('be').textContent=m}});
 $('bc').addEventListener('click',e=>{const m=missing();if(m)$('be').textContent=m;else copy(e.currentTarget,bookMsg())});
-if(CAL_URL){$('bk').hidden=false;$('bs').className='b o';$('bs').textContent='שליחה בוואטסאפ';$('bnote').textContent='הבקשה נכנסת ישר ליומן של קארין, והשעה נשמרת עבורך. התור נקבע סופית אחרי שקארין מאשרת לך בהודעה.'}
+if(CAL_URL){$('bk').hidden=false;$('bs').className='b o';$('bs').textContent='שליחה בוואטסאפ';setMode(false)}
 const BKE={taken:'השעה הזו נתפסה ממש עכשיו. נא לבחור שעה אחרת.',hours:'השעה הזו כבר לא זמינה. נא לבחור שעה אחרת.',limit:'כבר יש שתי בקשות פתוחות מהמספר הזה. קארין תחזור אלייך בקרוב, ואפשר גם לכתוב לה בוואטסאפ.',busy:'יש הרבה בקשות כרגע. נא לנסות שוב בעוד כמה דקות, או לשלוח בוואטסאפ.',phone:'נא למלא מספר נייד תקין, למשל 050-1234567',name:'נא למלא שם מלא'};
+const calLinks=(t,dId,h)=>{const [y,mo,da]=dId.split('-').map(Number),st=ilT(y,mo,da,+h.split(':')[0]),en=st+t.m*6e4,z=x=>new Date(x).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const tel=(document.querySelector('a[href^="tel:"]')||{}).textContent||'',ttl=t.n+' – קארין קוסמטיקה',loc=(typeof BIZ!=='undefined'&&BIZ.address)||'קארין קוסמטיקה',det='תור שנקבע באתר. לשינוי או ביטול: '+tel;
+ const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(ttl)+'&dates='+z(st)+'/'+z(en)+'&details='+encodeURIComponent(det)+'&location='+encodeURIComponent(loc)+'&ctz=Asia/Jerusalem';
+ const e=v=>String(v).replace(/[\\;,]/g,m=>'\\'+m);
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Karin Cosmetics//HE','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+st+'-'+Math.random().toString(36).slice(2)+'@karin','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(st),'DTEND:'+z(en),'SUMMARY:'+e(ttl),'DESCRIPTION:'+e(det),'LOCATION:'+e(loc),'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+e(ttl),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ return {g,ics}};
+$('bok').addEventListener('click',e=>{const b=e.target.closest('#bics');if(!b)return;const u=URL.createObjectURL(new Blob([b._ics],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='karin-appointment.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4e3)});
 $('bk').addEventListener('click',async()=>{const b=$('bk');if(b.getAttribute('aria-busy')==='true')return;$('bok').hidden=true;
  let m=missing();const ph=S.ph.replace(/\D/g,'').replace(/^972/,'0');if(!m&&!/^05\d{8}$/.test(ph))m=BKE.phone;if(m){$('be').textContent=m;return}
  const d=days.find(x=>x.id===S.d),t=T[S.t],h=S.h;b.setAttribute('aria-busy','true');b.textContent='שולחת...';$('be').textContent='';
  let j=null;try{const r=await fetch(CAL_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:t.n,date:S.d,hour:h,name:S.nm.trim(),phone:S.ph.trim(),notes:S.nt.trim(),website:$('hpw').value})});j=await r.json()}catch{}
- b.removeAttribute('aria-busy');b.textContent='שליחת בקשה לתור';
- if(j&&j.ok){$('bok').innerHTML=`<b>הבקשה נשלחה 🌸</b>${esc(t.n)}, יום ${d.l} ${d.s} בשעה ${h}. השעה שמורה עבורך, וקארין תאשר לך בהודעה בקרוב.`;$('bok').hidden=false;S.h=null;loadBusy();draw();$('bok').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ b.removeAttribute('aria-busy');b.textContent=AUTO?'קביעת התור':'שליחת בקשה לתור';
+ if(j&&j.ok){if('auto' in j)setMode(j.auto);const dId=S.d;
+  if(j.auto){const L=calLinks(t,dId,h);$('bok').innerHTML=`<b>התור נקבע 🌸</b>${esc(t.n)}, יום ${d.l} ${d.s} בשעה ${h}. נתראה! אם צריך לשנות או לבטל, כתבי לקארין בוואטסאפ.<a class="b o" target="_blank" rel="noopener" href="${L.g}">הוספה ליומן Google</a><button class="b o" type="button" id="bics">הוספה ליומן באייפון או אחר</button>`;$('bics')._ics=L.ics}
+  else $('bok').innerHTML=`<b>הבקשה נשלחה 🌸</b>${esc(t.n)}, יום ${d.l} ${d.s} בשעה ${h}. השעה שמורה עבורך, וקארין תאשר לך בהודעה בקרוב.`;
+  $('bok').hidden=false;S.h=null;loadBusy();draw();$('bok').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
  else{const em=j&&BKE[j.err]||'לא הצלחנו לשלוח את הבקשה. אפשר לנסות שוב, או לשלוח בוואטסאפ.';if(j&&(j.err==='taken'||j.err==='hours')){S.h=null;draw();await loadBusy()}$('be').textContent=em}});
 $('oc').addEventListener('click',e=>copy(e.currentTarget,orderMsg()));
 const rv=$('rvs'),step=d=>rv.scrollBy({left:d*(rv.firstElementChild?.offsetWidth+24||300),behavior:'smooth'});$('rn').addEventListener('click',()=>step(-1));$('rp').addEventListener('click',()=>step(1));
