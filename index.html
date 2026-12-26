@@ -303,8 +303,9 @@ const $=i=>document.getElementById(i),il=n=>n.toLocaleString('he-IL')+'\u00a0₪
 let S={t:null,d:null,h:null,f:'הכול',po:'karin',o:{nm:'',ph:'',em:'',ct:'',st:'',nt:'',dl:'pickup'},cart:{},nm:'',ph:'',nt:''};
 const days=[];for(let i=1;days.length<12;i++){const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()+i);if(x.getDay()!==6)days.push({id:x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate(),w:x.getDay(),l:['ראשון','שני','שלישי','רביעי','חמישי','שישי'][x.getDay()],s:x.getDate()+'.'+(x.getMonth()+1)})}
 let BUSY=[],calOk=false,HRS=null;
+const ilP=t=>{const o={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric'}).formatToParts(new Date(t)))o[x.type]=+x.value;return o},ilT=(y,mo,da,h)=>{const w=Date.UTC(y,mo-1,da,h);let t=w;for(let i=0;i<3;i++){const p=ilP(t);t+=w-Date.UTC(p.year,p.month-1,p.day,p.hour)}return t};
 const slotsOf=d=>{const hr=HRS?HRS[d.w]:[9,d.w===5?12:18];if(!hr)return [];const e=hr[1],a=[],[y,mo,da]=d.id.split('-').map(Number),len=(S.t===null?60:T[S.t].m)*6e4;
- for(let h=hr[0];h<=e;h++){const st=new Date(y,mo-1,da,h).getTime();if(st<Date.now()+36e5)continue;if(!BUSY.some(([b,f])=>st<f&&st+len>b))a.push(h+':00')}return a};
+ for(let h=hr[0];h<=e;h++){const st=ilT(y,mo,da,h);if(st<Date.now()+36e5)continue;if(!BUSY.some(([b,f])=>st<f&&st+len>b))a.push(h+':00')}return a};
 const hours=()=>{const d=days.find(x=>x.id===S.d);return d?slotsOf(d):[]};
 const loadBusy=async()=>{if(!CAL_URL)return;try{const r=await fetch(CAL_URL+(CAL_URL.includes('?')?'&':'?')+'days=21',{cache:'no-store'});const j=await r.json();if(Array.isArray(j.busy)){BUSY=j.busy.map(b=>[+b[0],+b[1]]);if(j.hours&&typeof j.hours==='object')HRS=j.hours;calOk=true;draw()}}catch{}};
 const wa=t=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t);
